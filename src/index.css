@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Strict 3-size body scale (>= 13px everywhere) */
+  --text-lg: 0.9375rem;
+  --text-base: 0.875rem;
+  --text-sm: 0.8125rem;
+
+  /* Light defaults (fallback when light-dark() is unavailable) */
+  --bg-canvas: #f4f5f7;
+  --bg-panel: #ffffff;
+  --bg-elevated: #ecedf1;
+  --bg-hover: #e1e4ea;
+  --border-subtle: rgba(17, 19, 24, 0.1);
+  --border-strong: rgba(17, 19, 24, 0.2);
+  --text-primary: #111318;
+  --text-secondary: #525a69;
+  --accent: #1d5fd6;
+  --accent-hover: #174fb5;
+  --accent-text: #ffffff;
+  --accent-soft: rgba(29, 95, 214, 0.12);
+  --danger: #d12c38;
+  --danger-soft: rgba(209, 44, 56, 0.14);
+  --success: #137a49;
+  --scrollbar-thumb: rgba(17, 19, 24, 0.26);
+  --scrollbar-track: transparent;
+  --checker-a: #e2e5eb;
+  --checker-b: #f3f4f7;
+
+  @media (prefers-color-scheme: dark) {
+    --bg-canvas: #0b0c10;
+    --bg-panel: #12141a;
+    --bg-elevated: #191c24;
+    --bg-hover: #222631;
+    --border-subtle: rgba(243, 245, 248, 0.09);
+    --border-strong: rgba(243, 245, 248, 0.2);
+    --text-primary: #f3f5f8;
+    --text-secondary: #9aa3b2;
+    --accent: #5294ff;
+    --accent-hover: #6aa4ff;
+    --accent-text: #061124;
+    --accent-soft: rgba(82, 148, 255, 0.16);
+    --danger: #ff5b69;
+    --danger-soft: rgba(255, 91, 105, 0.16);
+    --success: #38d388;
+    --scrollbar-thumb: rgba(243, 245, 248, 0.22);
+    --scrollbar-track: transparent;
+    --checker-a: #1a1d26;
+    --checker-b: #12141b;
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --bg-canvas: light-dark(#f4f5f7, #0b0c10);
+    --bg-panel: light-dark(#ffffff, #12141a);
+    --bg-elevated: light-dark(#ecedf1, #191c24);
+    --bg-hover: light-dark(#e1e4ea, #222631);
+    --border-subtle: light-dark(rgba(17, 19, 24, 0.1), rgba(243, 245, 248, 0.09));
+    --border-strong: light-dark(rgba(17, 19, 24, 0.2), rgba(243, 245, 248, 0.2));
+    --text-primary: light-dark(#111318, #f3f5f8);
+    --text-secondary: light-dark(#525a69, #9aa3b2);
+    --accent: light-dark(#1d5fd6, #5294ff);
+    --accent-hover: light-dark(#174fb5, #6aa4ff);
+    --accent-text: light-dark(#ffffff, #061124);
+    --accent-soft: light-dark(rgba(29, 95, 214, 0.12), rgba(82, 148, 255, 0.16));
+    --danger: light-dark(#d12c38, #ff5b69);
+    --danger-soft: light-dark(rgba(209, 44, 56, 0.14), rgba(255, 91, 105, 0.16));
+    --success: light-dark(#137a49, #38d388);
+    --scrollbar-thumb: light-dark(rgba(17, 19, 24, 0.26), rgba(243, 245, 248, 0.22));
+    --scrollbar-track: transparent;
+    --checker-a: light-dark(#e2e5eb, #1a1d26);
+    --checker-b: light-dark(#f3f4f7, #12141b);
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+}
+
+html {
+  accent-color: var(--accent);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Studio atmospheric light pool bleeding cleanly to y = 0 */
+.landing-hero-glow {
+  background-image:
+    radial-gradient(ellipse 78% 54% at 50% 0%, var(--accent-soft), transparent 72%),
+    radial-gradient(circle at 82% 28%, var(--accent-soft), transparent 52%);
+}
+
+/* Progressive scroll-driven reveal (visible by default everywhere) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes landing-rise {
+      from {
+        opacity: 0.18;
+        transform: translateY(28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .landing-reveal {
+      animation: landing-rise auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 42%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.studio-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  .studio-scroll {
+    scrollbar-width: auto;
+  }
+  .studio-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .studio-scroll::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+  .studio-scroll::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
+
+/* Native <dialog> best practices */
+dialog:modal {
+  overscroll-behavior: contain;
+  color: var(--text-primary);
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 0;
+  margin: auto;
+  max-width: min(560px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.55);
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(6, 7, 11, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.alpha-checker {
+  background-color: var(--checker-b);
+  background-image:
+    linear-gradient(45deg, var(--checker-a) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--checker-a) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--checker-a) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--checker-a) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+/* Focus ring */
+:where(button, input, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Explicit property transitions (never transition: all) */
+.ui-transition {
+  transition-property: background-color, border-color, color, opacity, transform;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-transition {
+    transition-duration: 0ms;
+  }
+}
+
+/* Fallback for browsers without accent-color */
+@supports not (accent-color: auto) {
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: var(--bg-hover);
+    height: 6px;
+    border-radius: 9999px;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: var(--accent);
+    cursor: pointer;
+  }
+}
+
+/* Native progress styling */
+progress.studio-progress {
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  overflow: hidden;
+  border: none;
+  background: var(--bg-elevated);
+}
+progress.studio-progress::-webkit-progress-bar {
+  background: var(--bg-elevated);
+  border-radius: 9999px;
+}
+progress.studio-progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 9999px;
+}
+progress.studio-progress::-moz-progress-bar {
+  background: var(--accent);
+  border-radius: 9999px;
+}

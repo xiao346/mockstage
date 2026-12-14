@@ -1,0 +1,50 @@
+{
+  "name": "mockstage",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "license": "MIT",
+  "description": "Open-source browser-based 3D hardware mockup and cinematic camera studio",
+  "homepage": "https://mockstage.cn",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xiao346/mockstage.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xiao346/mockstage/issues"
+  },
+  "keywords": [
+    "3d-mockup",
+    "rotato",
+    "threejs",
+    "webgl",
+    "product-video",
+    "screen-recording",
+    "mockstage"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test:anim": "node scripts/run-anim-check.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "mp4-muxer": "^5.2.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.176.0"
+  },
+  "devDependencies": {
+    "@cloudflare/config": "^1.1.1",
+    "@cloudflare/vite-plugin": "^2.0.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.1.4",
+    "@types/three": "^0.176.0",
+    "tailwindcss": "^4.1.7",
+    "typescript": "^5.8.3",
+    "vite": "^7.3.8"
+  }
+}
